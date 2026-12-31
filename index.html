@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>툭 · 기기끼리 파일 보내기</title>
+<meta name="description" content="설치도 로그인도 없이, 휴대폰과 컴퓨터 사이에서 파일을 바로 옮기세요.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f1f4fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+<header>
+  <a class="logo" href="./"><img src="icon.svg" alt="" width="34" height="34">툭</a>
+  <button id="leave" class="quiet" hidden>연결 끊기</button>
+</header>
+
+<main>
+  <section class="meet" aria-label="연결 상태">
+    <div class="discs" aria-hidden="true"><i class="me"></i><i class="you"></i></div>
+    <div class="names"><b id="myName"></b><b id="yourName">다른 기기</b></div>
+    <p id="status" role="status">준비하는 중…</p>
+  </section>
+
+  <section id="ask" class="ask" hidden>
+    <p><b id="askName"></b>에서 연결하려고 해요. 내 기기가 맞나요?</p>
+    <div><button id="yes" class="main">연결하기</button><button id="no" class="quiet">거절</button></div>
+  </section>
+
+  <section id="pair" class="pair">
+    <div class="show">
+      <h1>다른 기기로 QR을 찍으세요</h1>
+      <div id="qr" class="qr"></div>
+      <p class="hint">또는 다른 기기에서 이 사이트를 열고 번호를 입력하세요</p>
+      <output id="code" class="code" aria-label="이 기기의 번호">··· ···</output>
+      <button id="copyLink" class="quiet">링크 복사</button>
+    </div>
+    <form id="join" class="join">
+      <label for="codeIn">다른 기기의 번호 입력</label>
+      <div><input id="codeIn" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000"><button class="main">연결</button></div>
+    </form>
+  </section>
+
+  <section class="send" aria-label="보내기">
+    <label id="drop" class="drop">
+      <input id="pick" type="file" multiple>
+      <strong id="dropTitle">보낼 파일 고르기</strong>
+      <span id="dropHint">미리 골라 두면 연결되는 즉시 보내요</span>
+    </label>
+    <form id="textForm" class="textrow" hidden>
+      <textarea id="textIn" rows="1" aria-label="보낼 글이나 링크" placeholder="글이나 링크 보내기"></textarea>
+      <button class="main">보내기</button>
+    </form>
+  </section>
+
+  <section class="items" aria-label="주고받은 항목">
+    <button id="saveAll" class="quiet" hidden>받은 파일 모두 저장</button>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<footer>파일은 서버에 저장되지 않고 암호화된 연결로 두 기기 사이를 오가요. 다 옮길 때까지 양쪽 화면을 켜 두세요. 받은 파일은 창을 닫기 전에 저장하세요.</footer>
+
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
